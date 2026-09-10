@@ -4,7 +4,7 @@ const Title = (props) => {
 
 	return (
 		<div>
-			<h2>{props.title}</h2>
+			<h2 className="sectionTitle">{props.title}</h2>
 		</div>
 	)
 }

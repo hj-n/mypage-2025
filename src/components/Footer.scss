@@ -1,6 +1,8 @@
 .footer {
 	margin-top: 30px;
 	margin-bottom: 30px;
+	border-top: 1px solid black;
+	padding-top: 14px;
 	text-align: left;
 
 	h4 {
@@ -9,5 +11,10 @@
 		font-size: 0.9em;
 		font-family: 'Times New Roman', serif;
 		font-weight: normal;
+	}
+
+	.lastUpdated {
+		font-size: 0.8em;
+		margin-top: 14px;
 	}
 }

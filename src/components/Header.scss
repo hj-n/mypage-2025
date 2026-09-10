@@ -23,7 +23,7 @@ h1 {
 		margin-right: 20px;
 
 		a:visited { 
-			color: blue; 
+			color: #551a8b;
 			text-decoration: underline;
 		}
 		a:link {
@@ -40,6 +40,12 @@ h1 {
 	.subtab {
 		display: block;
 	}
+}
+
+.headerRule {
+	border: 0;
+	border-top: 1px solid black;
+	margin: 0 0 20px;
 }
 
 @media (max-width: 480px) {
@@ -68,6 +74,5 @@ h1 {
 		}
 	}
 }
-
 
 

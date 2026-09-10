@@ -25,6 +25,7 @@ const Footer = (props) => {
 			<h4 ref={firstRowRef}></h4>
 			<h4 ref={secondRowRef}></h4>
 			<h4 ref={thirdRowRef}></h4>
+			<h4 className="lastUpdated">Last updated: August 2026</h4>
 		</div>
 	)
 }
