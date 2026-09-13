@@ -1,5 +1,9 @@
 - year: 2026
   month: 11
+  content: Received the <b>IEEE VGTC Visualization Dissertation Award Honorable Mention</b>.
+
+- year: 2026
+  month: 11
   content: "Will present four full papers (including two papers from TVCG): <ul><li>Visualization Autocomplete</li> <li>Stop Misusing t-SNE and UMAP</li> <li>Distortion-aware brushing</li> <li>UMATO</li></ul> at IEEE VIS 2026 as a leading author."
 
 - year: 2026
