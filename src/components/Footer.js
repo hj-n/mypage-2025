@@ -3,6 +3,13 @@ import { useEffect, useRef } from 'react';
 
 import "./Footer.scss";
 
+const buildDate = process.env.REACT_APP_BUILD_DATE;
+const lastUpdated = buildDate
+  ? new Intl.DateTimeFormat('en-US', {
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Europe/Copenhagen',
+    }).format(new Date(buildDate))
+  : 'Development preview';
+
 const Footer = (props) => {
 
 	const firstRowRef = useRef(null);
@@ -25,7 +32,7 @@ const Footer = (props) => {
 			<h4 ref={firstRowRef}></h4>
 			<h4 ref={secondRowRef}></h4>
 			<h4 ref={thirdRowRef}></h4>
-			<h4 className="lastUpdated">Last updated: August 2026</h4>
+			<h4 className="lastUpdated">Last updated: {lastUpdated}</h4>
 		</div>
 	)
 }
