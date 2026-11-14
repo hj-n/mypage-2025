@@ -10,3 +10,6 @@ pdf:    jeon25thesis.pdf
 # arxiv : https://arxiv.org/abs/2201.06379
 bibtex : jeon25thesis.bib
 
+awards:
+  - title: IEEE VGTC Visualization Dissertation Award Honorable Mention
+  - title: SNU CSE Outstanding Dissertation Award

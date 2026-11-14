@@ -37,9 +37,11 @@ const Pub = (props) => {
 			<div className="singlePub">
 				<div className="singlePubImage" ref={imageRef}></div>
 				<div className="singlePubInfo">
-					{("award" in pubInfo) && 
-						<h4 className="award">{`🏆 `}<i>{pubInfo.award}</i></h4>
-					}
+					{(pubInfo.awards || (pubInfo.award ? [{ title: pubInfo.award }] : [])).map((award, index) => (
+						<h4 className="award" key={index}>{`🏆 `}<i>
+							{award.url ? <a href={award.url} target="_blank" rel="noopener noreferrer">{award.title}</a> : award.title}
+						</i></h4>
+					))}
 					<h3 ref={titleRef}></h3>
 					<h4 ref={authorsRef} className="authors"></h4>
 					<h4 ref={venueRef} className="venue"></h4>
