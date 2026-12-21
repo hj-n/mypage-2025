@@ -24,6 +24,6 @@ The workflow defaults to the current public GA4 ID. Set `REACT_APP_GA_MEASUREMEN
 
 Pushing the workflow to master triggers the first live deployment. Every subsequent push to master also publishes. To deploy the current master again, open [Deploy homepage](https://github.com/hj-n/mypage-2025/actions/workflows/deploy.yml), choose **Run workflow** and select master.
 
-Check the run through the CloudFront wait step, then verify the homepage and /publications. The workflow uploads assets first and index.html last. It never deletes outdated files. Files at matching keys are overwritten, so preserve any manually managed files at those keys before the first deployment.
+Check the run through the CloudFront wait step, then verify the homepage and /publications. The workflow uploads assets first, serves the same HTML at /publications for direct visits, and uploads index.html last. It never deletes outdated files. Files at matching keys are overwritten, so preserve any manually managed files at those keys before the first deployment.
 
 If invalidation fails, S3 may already contain the new build. Check the invalidation ID in the log before retrying. To roll back tracked content, revert the affected change on master and push. A rebuild creates a new build timestamp. S3 versioning can help recover overwritten manual files.

@@ -71,6 +71,8 @@ jobs:
           test -s build/index.html
           test -s build/asset-manifest.json
           aws s3 sync build/ "s3://$S3_BUCKET/" --exclude 'index.html' --no-follow-symlinks --only-show-errors
+          # Serve the BrowserRouter route directly instead of S3's 404 error document.
+          aws s3 cp build/index.html "s3://$S3_BUCKET/publications" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache' --only-show-errors
           aws s3 cp build/index.html "s3://$S3_BUCKET/index.html" --cache-control 'no-cache' --only-show-errors
       - name: Invalidate CloudFront and wait for completion
         run: |
