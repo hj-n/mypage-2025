@@ -25,7 +25,7 @@ const Header = (props) => {
 
 	return (
 		<div>
-			<h1><a href={"./"}>{info.name}</a></h1>
+			<h1><a href={"./"}>{info.name && `${info.name}, Ph.D.`}</a></h1>
 			<div className="tabs">
 				<div className='subtab'>
 					<h2><a href={"./publications"}>[ Publications ]</a></h2>

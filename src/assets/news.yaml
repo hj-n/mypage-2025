@@ -1,4 +1,12 @@
 - year: 2026
+  month: 12
+  content: Our dimensionality reduction method, <a href="https://github.com/hyungkwonko/umato">UMATO</a>, is now part of the <a href="https://github.com/lmcinnes/umap">UMAP Python package</a>.
+
+- year: 2026
+  month: 11
+  content: Our proposal for an NII Shonan Meeting on dimensionality reduction was accepted! I’ll co-organize it with <a href="https://takanori-fujiwara.github.io/">Takanori Fujiwara</a> and <a href="https://www.itn.liu.se/~andke01/">Andreas Kerren</a>.
+
+- year: 2026
   month: 11
   content: Received the <b>IEEE VGTC Visualization Dissertation Award Honorable Mention</b>.
 
