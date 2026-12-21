@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: GitHub Actions deployment role for hj-n/mypage-2025
+Parameters:
+  BucketName:
+    Type: String
+    Default: www.hyeonjeon.com
+    AllowedPattern: '[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]'
+  DistributionId:
+    Type: String
+    Default: E2AJMH7KYOQ1LA
+    AllowedPattern: '[A-Z0-9]+'
+  CreateGitHubProvider:
+    Type: String
+    AllowedValues: ['yes', 'no']
+    Default: 'no'
+    Description: Choose yes only if token.actions.githubusercontent.com is absent in IAM.
+Conditions:
+  NeedsProvider: !Equals [!Ref CreateGitHubProvider, 'yes']
+Resources:
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: NeedsProvider
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - NeedsProvider
+                - !Ref GitHubProvider
+                - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - repo:hj-n/mypage-2025:ref:refs/heads/master
+                  - repo:hj-n@38465539/mypage-2025@1031353722:ref:refs/heads/master
+      Policies:
+        - PolicyName: PublishHomepage
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:AbortMultipartUpload]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/*'
+              - Effect: Allow
+                Action: [cloudfront:CreateInvalidation, cloudfront:GetInvalidation]
+                Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}'
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn
+  Region:
+    Value: !Ref AWS::Region
+  Bucket:
+    Value: !Ref BucketName
+  CloudFrontId:
+    Value: !Ref DistributionId

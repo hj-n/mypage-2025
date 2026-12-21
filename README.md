@@ -1,3 +1,5 @@
+See [Production deployment](infra/DEPLOY.md) for GitHub Actions, AWS setup and recovery.
+
 # Getting Started with Create React App
 
 ## Google Analytics 4

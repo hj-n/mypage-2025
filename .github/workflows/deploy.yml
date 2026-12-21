@@ -1,0 +1,80 @@
+name: Deploy homepage
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homepage-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'hj-n/mypage-2025' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm install --prefix "$RUNNER_TEMP/yarn" yarn@1.22.22 && echo "$RUNNER_TEMP/yarn/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: yarn install --frozen-lockfile --non-interactive
+      - run: yarn build
+        env:
+          # CRA otherwise treats the site's existing ESLint warnings as errors.
+          CI: 'false'
+          REACT_APP_GA_MEASUREMENT_ID: ${{ vars.REACT_APP_GA_MEASUREMENT_ID || 'G-QWRF2KT258' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: homepage
+          path: build/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-northeast-2' }}
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      S3_BUCKET: ${{ vars.S3_BUCKET || 'www.hyeonjeon.com' }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID || 'E2AJMH7KYOQ1LA' }}
+    steps:
+      - name: Check deployment settings
+        run: |
+          : "${AWS_REGION:?Set AWS_REGION in repository variables}"
+          : "${AWS_ROLE_ARN:?Set AWS_ROLE_ARN in repository variables}"
+          : "${S3_BUCKET:?Set S3_BUCKET in repository variables}"
+          : "${DISTRIBUTION_ID:?Set CLOUDFRONT_DISTRIBUTION_ID in repository variables}"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: homepage
+          path: build
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: homepage-${{ github.run_id }}
+      - name: Upload assets before switching the homepage
+        run: |
+          set -euo pipefail
+          test -s build/index.html
+          test -s build/asset-manifest.json
+          aws s3 sync build/ "s3://$S3_BUCKET/" --exclude 'index.html' --no-follow-symlinks --only-show-errors
+          aws s3 cp build/index.html "s3://$S3_BUCKET/index.html" --cache-control 'no-cache' --only-show-errors
+      - name: Invalidate CloudFront and wait for completion
+        run: |
+          set -euo pipefail
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query 'Invalidation.Id' --output text)
+          echo "CloudFront invalidation $id"
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
