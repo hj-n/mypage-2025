@@ -6,168 +6,208 @@
 ### - conference
 ### - others: domestic, poster
 - key: snc
+  topics: [Dimensionality reduction, Evaluation]
   time: 2107
   property:
     - full
     - selected
 - key: githru
+  topics: [Visual analytics]
   time: 2007
   property:
     - full
 - key: issue_propagation
+  topics: [Visual analytics]
   time: 2106
   property:
     - short
 - key: vant
+  topics: [Visual analytics]
   time: 2206
   property:
     - short
 - key: umato
+  topics: [Dimensionality reduction]
   time: 2211
   property:
     - short
 - key: ltgm
+  topics: [Human–AI interaction]
   time: 2301
   property: 
     - full
 - key: zadu
+  topics: [Dimensionality reduction, Evaluation]
   time: 2307
   property:
     - short
 - key: clams
+  topics: [Perception, Evaluation]
   time: 2307
   property:
     - selected
     - full
 - key: ltnc
+  topics: [Dimensionality reduction, Evaluation]
   time: 2308
   property:
     - selected
     - full
 - key: vnli
+  topics: [Visualization authoring, Human–AI interaction]
   time: 2309
   property:
     - others
 - key: monetexplorer
+  topics: [Visual analytics]
   time: 2312
   property:
     - full
 - key: vl2nl
+  topics: [Visualization authoring, Human–AI interaction]
   time: 2404
   property:
     - full
 - key: clochat
+  topics: [Human–AI interaction]
   time: 2403
   property:
     - full
 - key: iolens
+  topics: [Visual analytics]
   time: 2402
   property:
     - short
 - key: clever
+  topics: [Human–AI interaction]
   time: 2402
   property:
     - short
 - key: phenoflow
+  topics: [Visual analytics, Human–AI interaction]
   time: 2407
   property:
     - full
 - key: backstage
+  topics: [Dimensionality reduction]
   time: 2504
   property:
     - full
     - selected
 - key: misannot
+  topics: [Perception]
   time: 2503
   property:
     - short
 - key: fourdomains
+  topics: [Dimensionality reduction]
   time: 2504
   property:
     - full
 - key: clm
+  topics: [Evaluation]
   time: 2505
   property: 
     - full
     - selected
 - key: navigating
+  topics: [Dimensionality reduction]
   time: 2505
   property:
     - short
 - key: dadr
+  topics: [Dimensionality reduction]
   time: 2508
   property:
     - full
     - selected
 - key: therapist
+  topics: [Human–AI interaction]
   time: 2506
   property:
     - preprint
 - key: metricselection
+  topics: [Dimensionality reduction, Evaluation]
   time: 2507
   property:
     - short
 - key: clustersense
+  topics: [Dimensionality reduction, Visual analytics]
   time: 2507
   property: 
     - full
 - key: umatofull
+  topics: [Dimensionality reduction]
   time: 2507
   property: 
     - full
     - selected
 - key: dabrush
+  topics: [Dimensionality reduction, Visual analytics]
   time: 2508
   property: 
     - full
     - selected
 - key: drbias
+  topics: [Dimensionality reduction, Perception]
   time: 2509
   property:
     - others
 - key: harmful
+  topics: [Dimensionality reduction]
+  year: 2026
   time: 2512
   property:
     - thesis
 - key: hooklens
+  topics: [Visual analytics]
   time: 2601
   property:
     - full
 - key: graphsim
+  topics: [Human–AI interaction, Perception, Evaluation]
   time: 2604
   property:
     - full
 - key: directvis
+  topics: [Visualization authoring]
   time: 2604
   property:
     - short
 - key: ecm
+  topics: [Visual analytics, Perception]
   time: 2604
   property:
     - others
 - key: gddrcorrelation
+  topics: [Dimensionality reduction, Perception, Evaluation]
   time: 2606
   property:
     - others
 - key: extensive
+  topics: [Human–AI interaction]
   time: 2607
   property:
     - full
 - key: visauto
+  topics: [Visualization authoring, Human–AI interaction]
   time: 2609
   property:
     - full
     - selected
 - key: misusing
+  topics: [Dimensionality reduction, Evaluation]
   time: 2608
   property:
     - full
     - selected
 - key: tailvis
+  topics: [Visualization authoring]
   time: 2608  
   property:
     - full
 - key: ggaction
+  topics: [Visualization authoring]
   time: 2610
   property:
     - preprint

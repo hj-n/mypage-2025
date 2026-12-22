@@ -16,3 +16,4 @@ pdf: jeon24pvis.pdf
 demo: https://iolens.github.io/demo/
 # appendix:
 # award:
+bibtex: iolens.bib

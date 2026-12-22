@@ -8,4 +8,4 @@ pdf:    song26vis.pdf
 # github: https://github.com/hj-n/distortion-aware-brushing
 # arxiv : https://arxiv.org/abs/2506.08725
 # bibtex : jeon22arxiv.bib
-
+bibtex: tailvis.bib

@@ -1,6 +1,30 @@
-
-.pubIntro {
-	font-size: 1rem;
-	font-family: 'Times New Roman', serif;
-	text-align: left;
+.pubFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+  input[type=search], select {
+    box-sizing: border-box;
+    background: white;
+    font: inherit;
+    border: 1px solid #878787;
+    border-radius: 3px;
+    padding: 8px;
+    height: 40px;
+    min-width: 0;
+  }
+  input[type=search] { flex: 1 1 235px; max-width: 28rem; }
+  label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  input[type=checkbox] { width: 16px; height: 16px; }
+  button { font: inherit; background: none; padding: 6px; border: 0; text-decoration: underline; cursor: pointer; color: blue; }
+  button:disabled { color: #666; cursor: default; }
+  @media (max-width: 560px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 8px;
+    input[type=search], label { grid-column: 1 / -1; max-width: none; }
+    button { grid-column: 2; grid-row: 3; justify-self: end; }
+    label { grid-row: 3; justify-self: start; }
+  }
 }
+.pubIntro { margin-top: 10px; color: #444; }

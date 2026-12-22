@@ -1,0 +1,26 @@
+.service {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 28px;
+  line-height: 1.45;
+  dt { font-weight: bold; }
+  dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .35em;
+  }
+  dd > span {
+    white-space: nowrap;
+    &:not(:last-child)::after { content: ','; }
+  }
+  small { font-size: inherit; }
+  @media (max-width: 760px) {
+    display: block;
+    dd { margin: 2px 0 14px; }
+  }
+  @media (max-width: 460px) {
+    small { display: none; }
+    dd { font-size: min(1rem, 4.5vw); }
+  }
+}

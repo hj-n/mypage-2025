@@ -8,4 +8,4 @@ pdf:    shin25arxiv.pdf
 # github: https://github.com/hj-n/distortion-aware-brushing
 arxiv : https://arxiv.org/abs/2505.00455
 # bibtex : jeon22arxiv.bib
-
+bibtex: therapist.bib

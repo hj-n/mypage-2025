@@ -12,7 +12,7 @@ pdf: jeon25tpami.pdf
 github: https://github.com/hj-n/labeled-datasets
 # arxiv: 
 # video:
-bibtex: jeon22arxiv2.bib
+bibtex: clm.bib
 demo: https://hyeonword.com/clm-home/
 appendix: jeon25tpami_appendix.pdf
 # award:

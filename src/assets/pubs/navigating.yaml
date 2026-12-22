@@ -16,3 +16,4 @@ pdf: jeon25eurovis.pdf
 demo: https://dr-reliability.github.io/guide/
 # appendix:
 # award:
+bibtex: navigating.bib

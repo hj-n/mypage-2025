@@ -29,13 +29,13 @@ const Header = (props) => {
 			<div className="tabs">
 				<div className='subtab'>
 					<h2><a href={"./publications"}>[ Publications ]</a></h2>
-					<h2><a href={info.cv} target="_blank">[ CV ]</a></h2>
+					<h2><a href={info.cv} target="_blank" rel="noopener noreferrer">[ CV ]</a></h2>
 					<h2><a href={`mailto:${info.email}`}>[ Email ]</a></h2>
 					</div>
 				<div className='subtab'>
-					<h2><a href={info.scholar} target="_blank">[ Scholar ]</a></h2>
-					<h2><a href={info.twitter} target="_blank">[ X ]</a></h2>
-					<h2><a href={info.github} target="_blank">[ Github ]</a></h2>
+					<h2><a href={info.scholar} target="_blank" rel="noopener noreferrer">[ Scholar ]</a></h2>
+					<h2><a href={info.twitter} target="_blank" rel="noopener noreferrer">[ X ]</a></h2>
+					<h2><a href={info.github} target="_blank" rel="noopener noreferrer">[ GitHub ]</a></h2>
 				</div>
 			</div>
 			<hr className="headerRule" />

@@ -1,3 +1,4 @@
+import AcademicService from "./AcademicService";
 import Intro from "./Intro";
 import News from "./News";
 import Title from "./subcomponents/Title";
@@ -12,7 +13,7 @@ const Main = (props) => {
 			<Intro/>
 			<Title title="News"/>
 			<News/>
-			<Title title="Artifacts" />
+			<Title title="Resources & Teaching Materials" />
 			<Materials id="artifacts"/>
 			{/* <Title title="Software & Datasets"/> */}
 			{/* <Materials id="software"/> */}
@@ -20,6 +21,8 @@ const Main = (props) => {
 			<Publications property={"thesis"}/>
 			<Title title="Featured Publications"/>
 			<Publications property={"selected"}/>
+			<a href="/publications">All publications</a>
+			<AcademicService />
 		</div>
 	)
 }
