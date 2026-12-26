@@ -34,7 +34,7 @@ export default function Pub({ paper }) {
   const links = [
     ['PDF', paper.pdf && asset('pdf/' + paper.pdf)],
     ['Appendix', paper.appendix && asset('pdf/' + paper.appendix)],
-    ['Video', paper.video], ['Demo', paper.demo], ['GitHub', paper.github], ['arXiv', paper.arxiv],
+    ['Video', paper.video], ['Demo', paper.demo], ['GitHub', paper.github], [paper.arxiv?.includes('/pdf/') ? 'arXiv PDF' : 'arXiv', paper.arxiv],
   ];
   return (
     <article id={key} className="singlePub">
@@ -49,7 +49,7 @@ export default function Pub({ paper }) {
         <p className="authors">{parse(authors.replace('Hyeon Jeon', '<b><u>Hyeon Jeon</u></b>'))}</p>
         <p className="venue">{parse(venue)}{comment && <>, {parse(comment)}</>}</p>
         <div className="metadata">
-          {!paper.pdf && <span>PDF (TBA)</span>}
+          {!paper.pdf && !paper.arxiv && <span>PDF (TBA)</span>}
           {links.map(([label, url]) => url && <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
           {bibtex && <Citation file={bibtex} title={plainTitle} />}
           <a href={'/publications#' + key} aria-label={'Permalink to ' + plainTitle}>Permalink</a>

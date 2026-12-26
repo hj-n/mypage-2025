@@ -212,3 +212,15 @@
   property:
     - preprint
     - selected
+- key: echoes
+  topics: [Perception]
+  time: 2612
+  year: 2027
+  property:
+    - full
+- key: translactive
+  topics: [Human–AI interaction]
+  time: 2612
+  year: 2027
+  property:
+    - full
